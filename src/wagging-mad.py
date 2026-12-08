@@ -10,8 +10,7 @@ from rich.console import Console
 from rich.table import Table
 from rich.align import Align
 from threading import Thread
-
-#import msvcrt
+from threading import Thread
 
 from prompt_toolkit.formatted_text import HTML
 from prompt_toolkit.shortcuts import choice, set_title, clear
@@ -69,7 +68,6 @@ def threaded_function(arg):
        time.sleep(0.5)
        step = step + 1
 
-from threading import Thread
 
 clear()
 
@@ -143,11 +141,14 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
     count = 0
     for temp in dog_parks_json:
         installationDateMillis = temp['FECHA_INSTALACION']
-        installationDateSeconds = installationDateMillis / 1000
-        installationDateStr = date.fromtimestamp(installationDateSeconds).strftime("%m/%d/%Y")
+        if installationDateMillis != None:
+            installationDateSeconds = installationDateMillis / 1000
+            installationDateStr = date.fromtimestamp(installationDateSeconds).strftime("%m/%d/%Y")
+        else:
+            installationDateStr = ""
         address = temp['TIPO_VIA'].strip() if temp['TIPO_VIA'] != None else ""
-        address += temp['NOM_VIA'].strip() if temp['NOM_VIA'] != None else ""
-        address += temp['NUM_VIA'].strip() if temp['NUM_VIA'] != None else ""
+        address += " " + temp['NOM_VIA'].strip() if temp['NOM_VIA'] != None else ""
+        address += " " + temp['NUM_VIA'].strip() if temp['NUM_VIA'] != None else ""
         
         postal_code = ""
         if table_type != 'postal_code':
@@ -216,7 +217,7 @@ while (True):
     clear()
 
     set_terminal_size(40, 105)
-    print_formatted_text(HTML('<aaa fg="ansiwhite" bg="ansigreen">ESC (Exit) A (About)</aaa>'))
+    #print_formatted_text(HTML('<aaa fg="ansiwhite" bg="ansigreen">ESC (Exit) A (About)</aaa>'))
     print()
     print_formatted_text(HTML('<b> In Madrid, dog areas (áreas caninas or pipicanes) are designated, fenced-in public spaces located</b>'))
     print_formatted_text(HTML('<b> within urban parks and green areas where dogs are legally allowed to run, play, and socialize </b>'))
@@ -235,7 +236,7 @@ while (True):
         ],
         style = style,
         bottom_toolbar = HTML(
-            " Press <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept."
+            " Press <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept, <b>[Esc]</b> to exit."
         ),
         key_bindings = bindings2,
         show_frame = True,
