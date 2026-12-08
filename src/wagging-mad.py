@@ -193,6 +193,9 @@ def is_valid_neighborhood(text):
     
 def is_valid_postal_code(text):
     return re.search("^28[0-9][0-9][0-9]", text)
+
+def is_valid_address(text):
+    return len(text.strip()) >= 3
     
 district_validator = Validator.from_callable(
     is_valid_district,
@@ -209,6 +212,12 @@ postal_code_validator = Validator.from_callable(
 neighborhood_validator = Validator.from_callable(
     is_valid_neighborhood,
     error_message = "The neighborhood is not valid",
+    move_cursor_to_end = True
+)
+
+address_validator = Validator.from_callable(
+    is_valid_address,
+    error_message = "Minimum 3 characters required",
     move_cursor_to_end = True
 )
 
@@ -294,9 +303,12 @@ while (True):
                 " Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."
             ),
             multiline = False,
-            key_bindings = bindings
+            key_bindings = bindings,
+            validator = address_validator,
+            validate_while_typing = False
         )
         if answer != None:
+            print();
             draw_table("Dog areas - Address:" + answer, dog_parks_json, console, 'address', answer, None)   
            
     if result == 'all':
