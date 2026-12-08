@@ -147,7 +147,8 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
         else:
             installationDateStr = ""
         address = temp['TIPO_VIA'].strip() if temp['TIPO_VIA'] != None else ""
-        address += " " + temp['NOM_VIA'].strip() if temp['NOM_VIA'] != None else ""
+        streetName = temp['NOM_VIA'].strip() if temp['NOM_VIA'] != None else ""
+        address += " " + streetName
         address += " " + temp['NUM_VIA'].strip() if temp['NUM_VIA'] != None else ""
         
         postal_code = ""
@@ -164,6 +165,9 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
             table.add_row(temp['DISTRITO'].strip(), temp['BARRIO'].strip(), address, installationDateStr, estado) 
             count += 1
         if table_type == 'neighborhood' and temp['BARRIO'] != None and temp['COD_BARRIO'].strip() == code.strip():  
+            table.add_row(temp['DISTRITO'].strip(), address, postal_code, installationDateStr, estado) 
+            count += 1   
+        if table_type == 'address' and answer.lower().strip() in streetName.lower():  
             table.add_row(temp['DISTRITO'].strip(), address, postal_code, installationDateStr, estado) 
             count += 1   
     if count > 0:
@@ -281,7 +285,20 @@ while (True):
                 if answer.strip().lower() == neighborhoods[index].strip().lower():
                     break;
             draw_table("Dog areas - Neighborhood:" + answer, dog_parks_json, console, 'neighborhood', answer, neighborhoods_code[index])   
-            
+    
+    if result == 'address':
+        answer = prompt("Enter a Madrid address: ",
+            style = style, 
+            show_frame = True,
+            bottom_toolbar=HTML(
+                " Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."
+            ),
+            multiline = False,
+            key_bindings = bindings
+        )
+        if answer != None:
+            draw_table("Dog areas - Address:" + answer, dog_parks_json, console, 'address', answer, None)   
+           
     if result == 'all':
         table = Table(title="Dog areas")
         table.add_column("District", justify="center", style="green")
