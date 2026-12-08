@@ -77,8 +77,6 @@ set_title("WaggingMadPy")
 console = Console()
 set_terminal_size(40, 100)
 
-
-
 thread = Thread(target = threaded_function, args = (10, ))
 thread.start()
 dog_parks_json = get_data(dog_parks_url)
@@ -86,7 +84,6 @@ districts_json = get_data(madrid_districts_url)
 neighborhood_json = get_data(madrid_neighborhood_url)
 flag = False
 thread.join()
-
 
 districts = []
 districts_code = []
@@ -115,6 +112,9 @@ bindings = KeyBindings()
 bindings2 = KeyBindings()
 bindings3 = KeyBindings()
 r = KeyBindings()
+@r.add('<any>') 
+def _(event):
+    pass
 @bindings.add("escape")
 def _(event):
     event.app.exit()
@@ -127,9 +127,7 @@ def _(event):
 def _(event):
     event.app.exit(result='exit')
  
-@r.add('<any>') 
-def _(event):
-    pass
+
     
 def draw_table(title, dog_parks_json, console, table_type, answer, code):
     table = Table(title = title)
@@ -217,7 +215,7 @@ neighborhoods_completer = WordCompleter(neighborhoods, ignore_case = True)
 while (True):
     clear()
 
-    set_terminal_size(40, 100)
+    set_terminal_size(40, 105)
     print_formatted_text(HTML('<aaa fg="ansiwhite" bg="ansigreen">ESC (Exit) A (About)</aaa>'))
     print()
     print_formatted_text(HTML('<b> In Madrid, dog areas (áreas caninas or pipicanes) are designated, fenced-in public spaces located</b>'))
