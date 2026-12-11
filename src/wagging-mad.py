@@ -169,7 +169,7 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
             table.add_row(temp['DISTRITO'].strip(), address, postal_code, installationDateStr, estado) 
             count += 1   
         if table_type == 'address' and answer.lower().strip() in streetName.lower():  
-            table.add_row(temp['DISTRITO'].strip(), address, postal_code, installationDateStr, estado) 
+            table.add_row(temp['DISTRITO'].strip(), temp['BARRIO'].strip(), address, postal_code, installationDateStr, estado) 
             count += 1   
     if count > 0:
         align = Align(table,'center')
