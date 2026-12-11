@@ -142,8 +142,9 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
     for temp in dog_parks_json:
         installationDateMillis = temp['FECHA_INSTALACION']
         if installationDateMillis != None:
-            installationDateSeconds = installationDateMillis / 1000
-            installationDateStr = date.fromtimestamp(installationDateSeconds).strftime("%m/%d/%Y")
+            #installationDateSeconds = int(installationDateMillis) / 1000
+            #installationDateStr = date.fromtimestamp(installationDateMillis).strftime("%m/%d/%Y")
+            installationDateStr = installationDateMillis
         else:
             installationDateStr = ""
         address = temp['TIPO_VIA'].strip() if temp['TIPO_VIA'] != None else ""
