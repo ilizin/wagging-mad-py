@@ -193,7 +193,7 @@ def is_valid_neighborhood(text):
     return False
     
 def is_valid_postal_code(text):
-    return re.search("^28[0-9][0-9][0-9]", text)
+    return re.search("^28[0-9][0-9][0-9]", text.strip())
 
 def is_valid_address(text):
     return len(text.strip()) >= 3
