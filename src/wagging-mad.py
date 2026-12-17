@@ -73,7 +73,7 @@ clear()
 
 set_title("WaggingMadPy")
 console = Console()
-set_terminal_size(40, 100)
+set_terminal_size(40, 110)
 
 thread = Thread(target = threaded_function, args = (10, ))
 thread.start()
