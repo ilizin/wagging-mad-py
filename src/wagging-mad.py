@@ -83,6 +83,26 @@ neighborhood_json = get_data(madrid_neighborhood_url)
 flag = False
 thread.join()
 
+bindings = KeyBindings()
+bindings2 = KeyBindings()
+bindings3 = KeyBindings()
+bindings4 = KeyBindings()
+
+@bindings4.add('<any>') 
+def _(event):
+    pass
+@bindings.add("escape")
+def _(event):
+    event.app.exit()
+    
+@bindings2.add("escape")
+def _(event):
+    event.app.exit(result='exit')
+    
+@bindings2.add('a')
+def _(event):
+    event.app.exit(result='exit')
+   
 districts = []
 districts_code = []
 for temp in districts_json['result']['records']:
@@ -99,34 +119,10 @@ style = Style.from_dict(
     {
         "frame.border": "#ff4444",
         "selected-option": "bold",
-        # ('noreverse' because the default toolbar style uses 'reverse')
         "bottom-toolbar": "#ffffff bg:#333333 noreverse",
     }
 )
 
-
-
-bindings = KeyBindings()
-bindings2 = KeyBindings()
-bindings3 = KeyBindings()
-r = KeyBindings()
-@r.add('<any>') 
-def _(event):
-    pass
-@bindings.add("escape")
-def _(event):
-    event.app.exit()
-    
-@bindings2.add("escape")
-def _(event):
-    event.app.exit(result='exit')
-    
-@bindings2.add('a')
-def _(event):
-    event.app.exit(result='exit')
- 
-
-    
 def draw_table(title, dog_parks_json, console, table_type, answer, code):
     table = Table(title = title)
     if table_type != 'district':
@@ -142,8 +138,6 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
     for temp in dog_parks_json:
         installationDateMillis = temp['FECHA_INSTALACION']
         if installationDateMillis != None:
-            #installationDateSeconds = int(installationDateMillis) / 1000
-            #installationDateStr = date.fromtimestamp(installationDateMillis).strftime("%m/%d/%Y")
             installationDateStr = installationDateMillis[:10]
         else:
             installationDateStr = ""
@@ -178,7 +172,19 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
         align = Align(Text("No results match your search criteria."),'center')
         console.print(align)
     print()
-    prompt(HTML("<i>Press Enter to continue.</i>"), key_bindings = r)
+    prompt(HTML("<i>Press Enter to continue.</i>"), key_bindings = bindings4)
+
+def build_prompt(prompt_message, toolbar_message, bindings, completer, validator):
+    return prompt(prompt_message,
+            style = style, 
+            show_frame = True,
+            bottom_toolbar=HTML(toolbar_message),
+            multiline = False,
+            key_bindings = bindings,
+            completer = completer,
+            validator = validator,
+            validate_while_typing = False
+        )
 
 def is_valid_district(text):
     for temp in districts:
@@ -225,13 +231,10 @@ address_validator = Validator.from_callable(
 districts_completer = WordCompleter(districts, ignore_case = True)
 neighborhoods_completer = WordCompleter(neighborhoods, ignore_case = True)
 
-
-
 while (True):
     clear()
 
     set_terminal_size(40, 105)
-    #print_formatted_text(HTML('<aaa fg="ansiwhite" bg="ansigreen">ESC (Exit) A (About)</aaa>'))
     print()
     print_formatted_text(HTML('<b> In Madrid, dog areas (áreas caninas or pipicanes) are designated, fenced-in public spaces located</b>'))
     print_formatted_text(HTML('<b> within urban parks and green areas where dogs are legally allowed to run, play, and socialize </b>'))
@@ -257,18 +260,9 @@ while (True):
     )       
 
     if result == 'district':
-        answer = prompt("Enter a valid Madrid district: ",
-            style = style, 
-            show_frame = True,
-            bottom_toolbar=HTML(
-                " Press <b>[Space]</b> to see all the districts, <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."
-            ),
-            multiline = False,
-            key_bindings = bindings,
-            completer = districts_completer,
-            validator = district_validator,
-            validate_while_typing = False
-        )
+        answer = build_prompt("Enter a valid Madrid district: ", 
+                              " Press <b>[Space]</b> to see all the districts, <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel.", 
+                              bindings, districts_completer, district_validator)
         if answer != None:
             print();
             for index in range(len(districts)):
@@ -277,18 +271,9 @@ while (True):
             draw_table("Dog areas - District:" + answer, dog_parks_json, console, 'district', answer, districts_code[index])   
             
     if result == 'neighborhood':
-        answer = prompt("Enter a valid Madrid neighborhood: ",
-            style = style, 
-            show_frame = True,
-            bottom_toolbar=HTML(
-                " Press <b>[Space]</b> to see all the neighborhoods, <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."
-            ),
-            multiline = False,
-            key_bindings = bindings,
-            completer = neighborhoods_completer,
-            validator = neighborhood_validator,
-            validate_while_typing = False
-        )
+        answer = build_prompt("Enter a valid Madrid neighborhood: ", 
+                              " Press <b>[Space]</b> to see all the neighborhoods, <b>[Up]</b>/<b>[Down]</b> to select, <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel.", 
+                              bindings, neighborhoods_completer, neighborhood_validator)
         if answer != None:
             print();
             for index in range(len(neighborhoods)):
@@ -300,9 +285,7 @@ while (True):
         answer = prompt("Enter a Madrid address: ",
             style = style, 
             show_frame = True,
-            bottom_toolbar=HTML(
-                " Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."
-            ),
+            bottom_toolbar=HTML(" Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."),
             multiline = False,
             key_bindings = bindings,
             validator = address_validator,
