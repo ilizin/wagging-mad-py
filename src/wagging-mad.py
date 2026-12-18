@@ -282,15 +282,9 @@ while (True):
             draw_table("Dog areas - Neighborhood:" + answer, dog_parks_json, console, 'neighborhood', answer, neighborhoods_code[index])   
     
     if result == 'address':
-        answer = prompt("Enter a Madrid address: ",
-            style = style, 
-            show_frame = True,
-            bottom_toolbar=HTML(" Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."),
-            multiline = False,
-            key_bindings = bindings,
-            validator = address_validator,
-            validate_while_typing = False
-        )
+        answer = build_prompt("Enter a Madrid address: ", 
+                              " Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel.", 
+                              bindings, None, address_validator)
         if answer != None:
             print();
             draw_table("Dog areas - Address:" + answer, dog_parks_json, console, 'address', answer, None)   
@@ -319,15 +313,9 @@ while (True):
         input()
             
     if result == 'postal':
-        answer = prompt("Enter a valid Madrid postal code: ",
-            style = style, 
-            show_frame = True,
-            bottom_toolbar = HTML(" Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel."),
-            multiline = False,
-            key_bindings = bindings, 
-            validator = postal_code_validator,
-            validate_while_typing = False
-        )
+        answer = build_prompt("Enter a valid Madrid postal code: ", 
+                              " Press <b>[Enter]</b> to accept, <b>[Esc]</b> to cancel.", 
+                              bindings, None, postal_code_validator)
         if answer != None:
             print();
             draw_table("Dog areas - Postal code:" + answer, dog_parks_json, console, 'postal_code', answer, None)     
