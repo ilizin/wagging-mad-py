@@ -239,7 +239,11 @@ while (True):
     print_formatted_text(HTML('<b> completely off-leash. Maintained by the city council, these enclosures offer a safe environment </b>')) 
     print_formatted_text(HTML('<b> away from traffic and general footpaths, helping pet owners integrate their dogs harmoniously into </b>'))
     print_formatted_text(HTML('<b> urban life.</b>'))
+    print()
+    print_formatted_text(HTML('<b> This is a terminal application. Please keep your terminal window at its current size while this</b>'))
+    print_formatted_text(HTML('<b> application is running. Resizing the window may disrupt the interface layout and affect functionality.</b>'))
 
+    
     result = choice(
         message = HTML("\U0001F436 <u>Search for dog parks in Madrid</u>:"),
         options = [
@@ -306,8 +310,7 @@ while (True):
                 st = ""
             table.add_row(dist, bb, via, st)
         align = Align(table,'center')
-        console.print(align)
-                    
+        console.print(align)           
         input()
             
     if result == 'postal':
