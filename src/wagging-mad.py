@@ -19,9 +19,7 @@ from prompt_toolkit import prompt, print_formatted_text
 from prompt_toolkit.completion import WordCompleter
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.validation import Validator
-
-
-        
+    
 def get_data(url):
     try:
         response = requests.get(url, timeout=20)
@@ -319,8 +317,5 @@ while (True):
         if answer != None:
             print();
             draw_table("Dog areas - Postal code:" + answer, dog_parks_json, console, 'postal_code', answer, None)     
-     
-    if result == 'exit':
-        break;
         
 clear()
