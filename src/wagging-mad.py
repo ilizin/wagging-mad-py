@@ -19,6 +19,15 @@ from prompt_toolkit import prompt, print_formatted_text
 from prompt_toolkit.completion import WordCompleter
 from prompt_toolkit.key_binding import KeyBindings
 from prompt_toolkit.validation import Validator
+
+def flush_input():
+    try:
+        import msvcrt
+        while msvcrt.kbhit():
+            msvcrt.getch()
+    except ImportError:
+        import sys, termios    #for linux/unix
+        termios.tcflush(sys.stdin, termios.TCIOFLUSH)
     
 def get_data(url):
     try:
@@ -73,13 +82,14 @@ set_title("WaggingMadPy")
 console = Console()
 set_terminal_size(40, 110)
 
-thread = Thread(target = threaded_function, args = (10, ))
-thread.start()
+# thread = Thread(target = threaded_function, args = (10, ))
+# thread.start()
+flush_input()
 dog_parks_json = get_data(dog_parks_url)
 districts_json = get_data(madrid_districts_url)
 neighborhood_json = get_data(madrid_neighborhood_url)
 flag = False
-thread.join()
+# thread.join()
 
 bindings = KeyBindings()
 bindings2 = KeyBindings()
@@ -320,5 +330,7 @@ while (True):
         if answer != None:
             print();
             draw_table("Dog areas - Postal code:" + answer, dog_parks_json, console, 'postal_code', answer, None)     
-        
+     
+    if result == 'exit':
+        break;
 clear()
