@@ -9,6 +9,8 @@ from rich.text import Text
 from rich.console import Console
 from rich.table import Table
 from rich.align import Align
+from rich.panel import Panel
+from rich import print
 from threading import Thread
 from threading import Thread
 
@@ -94,8 +96,12 @@ def threaded_function(arg):
        console.print(align)
        time.sleep(0.5)
        step = step + 1
-   align = Align('This is a terminal application. Please keep your terminal window at its current size while this', align='center', vertical='middle', height=40)
-   console.print(align)
+   #align = Align('This is a terminal application. Please keep your terminal window at its current size while this', align='center', vertical='middle', height=40)
+   #console.print(align)
+   #print(Panel("Hello, [red]World!"))
+   panel = Panel(Text("This is a terminal application. Please keep your terminal window at its current size while this", justify="right"))
+   align = Align(panel, align='center', vertical='middle', height=40)
+   print(align)
    input()
 
 clear()
