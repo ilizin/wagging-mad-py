@@ -55,42 +55,6 @@ dog_parks_url = "https://datos.madrid.es/dataset/300094-0-areas-caninas/resource
 madrid_districts_url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300497-3-distritos-municipales-madrid"
 madrid_neighborhood_url = "https://datos.madrid.es/api/3/action/datastore_search?resource_id=300496-4-barrios-madrid"
 
-flag = True
-def threaded_function(arg):
-   
-   step = 1
-   while flag:
-       if step == 1:
-           align = Align('Loading data.', align='center', vertical='middle', height=40)
-       if step == 2:
-           align = Align(' Loading data..', align='center', vertical='middle', height=40)
-       if step == 3:
-           align = Align('  Loading data...', align='center', vertical='middle', height=40)
-       if step == 4:
-           align = Align('   Loading data....', align='center', vertical='middle', height=40)
-       if step == 5:
-           align = Align('    Loading data.....', align='center', vertical='middle', height=40)
-           step = 0
-       console.print(align)
-       time.sleep(0.5)
-       step = step + 1
-
-
-clear()
-
-set_title("WaggingMadPy")
-console = Console()
-set_terminal_size(40, 110)
-
-thread = Thread(target = threaded_function, args = (10, ))
-thread.start()
-flush_input()
-dog_parks_json = get_data(dog_parks_url)
-districts_json = get_data(madrid_districts_url)
-neighborhood_json = get_data(madrid_neighborhood_url)
-flag = False
-thread.join()
-flush_input()  
 bindings = KeyBindings()
 bindings2 = KeyBindings()
 bindings3 = KeyBindings()
@@ -110,6 +74,46 @@ def _(event):
 @bindings2.add('a')
 def _(event):
     event.app.exit(result='exit')
+    
+flag = True
+def threaded_function(arg):
+   
+   step = 1
+   while flag:
+       if step == 1:
+           align = Align('Loading data.', align='center', vertical='middle', height=40)
+       if step == 2:
+           align = Align(' Loading data..', align='center', vertical='middle', height=40)
+       if step == 3:
+           align = Align('  Loading data...', align='center', vertical='middle', height=40)
+       if step == 4:
+           align = Align('   Loading data....', align='center', vertical='middle', height=40)
+       if step == 5:
+           align = Align('    Loading data.....', align='center', vertical='middle', height=40)
+           step = 0
+       console.print(align)
+       time.sleep(0.5)
+       step = step + 1
+   align = Align('This is a terminal application. Please keep your terminal window at its current size while this', align='center', vertical='middle', height=40)
+   console.print(align)
+   input()
+
+clear()
+
+set_title("WaggingMadPy")
+console = Console()
+set_terminal_size(40, 110)
+
+thread = Thread(target = threaded_function, args = (10, ))
+thread.start()
+flush_input()
+dog_parks_json = get_data(dog_parks_url)
+districts_json = get_data(madrid_districts_url)
+neighborhood_json = get_data(madrid_neighborhood_url)
+flag = False
+thread.join()
+flush_input()  
+
    
 districts = []
 districts_code = []
@@ -180,7 +184,6 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
         align = Align(Text("No results match your search criteria."),'center')
         console.print(align)
     print()
-    prompt(HTML("<i>Press Enter to continue.</i>"), key_bindings = bindings4)
 
 def build_prompt(prompt_message, toolbar_message, bindings, completer, validator):
     return prompt(prompt_message,
