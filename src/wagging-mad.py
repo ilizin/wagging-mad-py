@@ -96,10 +96,10 @@ def threaded_function(arg):
        console.print(align)
        time.sleep(0.5)
        step = step + 1
-   #align = Align('This is a terminal application. Please keep your terminal window at its current size while this', align='center', vertical='middle', height=40)
+   #align = Align('This is a terminal application. Please keep your terminal window at its current size while this application is running. Resizing the window may disrupt the interface layout and affect functionality.', align='center', vertical='middle', height=40)
    #console.print(align)
    #print(Panel("Hello, [red]World!"))
-   panel = Panel(Text("This is a terminal application. Please keep your terminal window at its current size while this", justify="right"))
+   panel = Panel(Text("This is a terminal application. Please keep your terminal window at its current size while this application is running. Resizing the window may disrupt the interface layout and affect functionality.", justify="center"))
    align = Align(panel, align='center', vertical='middle', height=40)
    print(align)
    input()
@@ -259,9 +259,6 @@ while (True):
     print_formatted_text(HTML('<b> away from traffic and general footpaths, helping pet owners integrate their dogs harmoniously into </b>'))
     print_formatted_text(HTML('<b> urban life.</b>'))
     print()
-    print_formatted_text(HTML('<b> This is a terminal application. Please keep your terminal window at its current size while this</b>'))
-    print_formatted_text(HTML('<b> application is running. Resizing the window may disrupt the interface layout and affect functionality.</b>'))
-
     
     result = choice(
         message = HTML("\U0001F436 <u>Search for dog parks in Madrid</u>:"),
