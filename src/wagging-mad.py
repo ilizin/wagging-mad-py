@@ -96,13 +96,10 @@ def threaded_function(arg):
        console.print(align)
        time.sleep(0.5)
        step = step + 1
-   #align = Align('This is a terminal application. Please keep your terminal window at its current size while this application is running. Resizing the window may disrupt the interface layout and affect functionality.', align='center', vertical='middle', height=40)
-   #console.print(align)
-   #print(Panel("Hello, [red]World!"))
    panel = Panel(Text("This is a terminal application. Please keep your terminal window at its current size while this application is running. Resizing the window may disrupt the interface layout and affect functionality.", justify="center"))
    align = Align(panel, align='center', vertical='middle', height=40)
    print(align)
-   input()
+   prompt(HTML("<i>Press Enter to continue.</i>"), key_bindings = bindings4)
 
 clear()
 
@@ -190,6 +187,7 @@ def draw_table(title, dog_parks_json, console, table_type, answer, code):
         align = Align(Text("No results match your search criteria."),'center')
         console.print(align)
     print()
+    prompt(HTML("<i>Press Enter to continue.</i>"), key_bindings = bindings4)
 
 def build_prompt(prompt_message, toolbar_message, bindings, completer, validator):
     return prompt(prompt_message,
