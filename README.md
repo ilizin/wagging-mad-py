@@ -8,11 +8,13 @@
 
 * Readthedocs. *Rich's documentation* <br/>
   Retrieved from https://rich.readthedocs.io/en/stable/
-* Readthedocs. *InquirerPy's documentation* <br/>
-  Retrieved from https://inquirerpy.readthedocs.io/en/latest/
+* Readthedocs. *Python Prompt Toolkit's documentation* <br/>
+  Retrieved from https://python-prompt-toolkit.readthedocs.io/
 * Madrid open data. *Madrid dog areas open data* <br/>
   Retrieved from https://datos.madrid.es/dataset/300094-0-areas-caninas
 * Madrid open data. *Madrid districts open data* <br/>
   Retrieved from https://datos.madrid.es/dataset/300497-0-distritos-municipales-madrid
+* Madrid open data. *Madrid neighborhoods open data* <br/>
+  Retrieved from https://datos.madrid.es/dataset/300496-0-barrios-madrid
 
 
